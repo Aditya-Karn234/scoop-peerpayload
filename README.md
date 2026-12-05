@@ -1,42 +1,25 @@
-# Scoop Bucket Template
+# scoop-peerpayload
 
-<!-- Uncomment the following line after replacing placeholders -->
-<!-- [![Tests](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml) [![Excavator](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml) -->
+[![Tests](https://github.com/Aditya-Karn234/scoop-peerpayload/actions/workflows/ci.yml/badge.svg)](https://github.com/Aditya-Karn234/scoop-peerpayload/actions/workflows/ci.yml) [![Excavator](https://github.com/Aditya-Karn234/scoop-peerpayload/actions/workflows/excavator.yml/badge.svg)](https://github.com/Aditya-Karn234/scoop-peerpayload/actions/workflows/excavator.yml)
 
-Template bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
+[Scoop](https://scoop.sh) bucket for [PeerPayload Connect](https://aditya-karn234.github.io/PeerPayload/):
+send files between your devices directly, encrypted end to end, no account.
 
-## How do I use this template?
+## Install
 
-1. Generate your own copy of this repository with the "Use this template"
-   button.
-2. Allow all GitHub Actions:
-   - Navigate to `Settings` - `Actions` - `General` - `Actions permissions`.
-   - Select `Allow all actions and reusable workflows`.
-   - Then `Save`.
-3. Workflow permissions:
-   - Navigate to `Settings` - `Actions` - `General` - `Workflow permissions`.
-   - Ensure `Read repository contents and packages permissions` is selected.
-   - Then `Save`.
-4. Document the bucket in `README.md`.
-5. Replace the placeholder repository string in `bin/auto-pr.ps1`.
-6. Create new manifests by copying `bucket/app-name.json.template` to
-   `bucket/<app-name>.json`.
-7. Commit and push changes.
-8. If you'd like your bucket to be indexed on `https://scoop.sh`, add the
-   topic `scoop-bucket` to your repository.
-
-## How do I install these manifests?
-
-After manifests have been committed and pushed, run the following:
-
-```pwsh
-scoop bucket add <bucketname> https://github.com/<username>/<bucketname>
-scoop install <bucketname>/<manifestname>
+```powershell
+scoop bucket add peerpayload https://github.com/Aditya-Karn234/scoop-peerpayload
+scoop install peerpayload/peerpayload-connect
 ```
 
-## How do I contribute new manifests?
+No admin rights needed. Update with `scoop update peerpayload-connect`.
 
-To make a new manifest contribution, please read the [Contributing
-Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
-and [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
-wiki page.
+## How it stays current
+
+The manifest installs the official Windows release from
+[Aditya-Karn234/PeerPayload](https://github.com/Aditya-Karn234/PeerPayload/releases)
+and checks it against the release's `SHA256SUMS.txt`. A daily workflow
+(Excavator) picks up new `connect-v*` releases automatically.
+
+Problems with the app itself: please report them in the
+[main repository](https://github.com/Aditya-Karn234/PeerPayload/issues).
