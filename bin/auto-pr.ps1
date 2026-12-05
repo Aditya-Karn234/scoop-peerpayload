@@ -1,6 +1,6 @@
 param(
     # overwrite upstream param
-    [String]$upstream = "Aditya-Karn234/scoop-peerpayload:main"
+    [String]$upstream = "Aditya-Karn234/scoop-peerpayload:master"
 )
 
 if (!$env:SCOOP_HOME) { $env:SCOOP_HOME = Convert-Path (scoop prefix scoop) }
